@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AI Based Career Guidance System</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f3ff;
+    color: #25234a;
+}
+
+/* HEADER */
+
+header {
+    background: linear-gradient(120deg, #302b63, #6a35a5, #b23a8b);
+    color: white;
+    text-align: center;
+    padding: 45px 20px;
+}
+
+header h1 {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+header p {
+    font-size: 18px;
+    color: #f3eaff;
+}
+
+/* NAVIGATION */
+
+nav {
+    background: #201b50;
+    padding: 18px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 12px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #ffcf70;
+}
+
+/* HERO SECTION */
+
+.hero {
+    text-align: center;
+    padding: 85px 20px;
+    background: linear-gradient(
+        135deg,
+        #d9e8ff,
+        #f3d9ff,
+        #ffe1ec
+    );
+}
+
+.hero h2 {
+    font-size: 36px;
+    color: #302b63;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 18px;
+    color: #555;
+    margin-bottom: 30px;
+    line-height: 1.7;
+}
+
+.hero button {
+    background: linear-gradient(90deg, #5146c7, #b23a8b);
+    color: white;
+    padding: 15px 32px;
+    border: none;
+    border-radius: 30px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.hero button:hover {
+    transform: scale(1.05);
+}
+
+/* FEATURES */
+
+.features {
+    padding: 60px 30px;
+    text-align: center;
+}
+
+.features h2 {
+    font-size: 32px;
+    color: #302b63;
+    margin-bottom: 15px;
+}
+
+.features .intro {
+    margin-bottom: 35px;
+    color: #666;
+}
+
+.card-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 25px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.card {
+    background: linear-gradient(135deg, #dbeafe, #fce7f3, #ede9fe);
+    padding: 30px 22px;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px rgba(48, 43, 99, 0.15);
+    transition: 0.3s ease;
+    border-bottom: 5px solid #7865d8;
+    text-align: center;
+    cursor: pointer;
+}
+
+.card:hover {
+    background: linear-gradient(135deg, #c4b5fd, #fbcfe8);
+    transform: translateY(-8px);
+}
+}
+
+.card:nth-child(2) {
+    border-color: #e65c9c;
+}
+
+.card:nth-child(3) {
+    border-color: #f39c44;
+}
+
+.card:nth-child(4) {
+    border-color: #19a7a0;
+}
+
+.card:nth-child(5) {
+    border-color: #8b65d6;
+}
+
+.card:nth-child(6) {
+    border-color: #e47b47;
+}
+
+.card:nth-child(7) {
+    border-color: #3c9bd9;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 25px rgba(48, 43, 99, 0.2);
+}
+
+.card .number {
+    display: inline-block;
+    background: #eeeaff;
+    color: #5146c7;
+    padding: 9px 15px;
+    border-radius: 50%;
+    font-weight: bold;
+    margin-bottom: 18px;
+}
+
+.card h3 {
+    font-size: 21px;
+    color: #302b63;
+    margin-bottom: 15px;
+}
+
+.card p {
+    color: #666;
+    line-height: 1.6;
+}
+
+/* FOOTER */
+
+footer {
+    background: linear-gradient(120deg, #201b50, #6a35a5);
+    color: white;
+    text-align: center;
+    padding: 25px;
+    margin-top: 30px;
+}
+
+footer p {
+    line-height: 1.8;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    header h1 {
+        font-size: 27px;
+    }
+
+    .hero h2 {
+        font-size: 27px;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 8px;
+        font-size: 14px;
+    }
+
+    .features {
+        padding: 40px 15px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+    <h1>AI Based Career Guidance System</h1>
+    <p>Discover Your Skills | Explore Your Future</p>
+</header>
+
+<!-- NAVIGATION -->
+
+<nav>
+    <a href="#">Home</a>
+    <a href="#features">Our Features</a>
+    <a href="#footer">About</a>
+</nav>
+
+<!-- HERO SECTION -->
+
+<section class="hero">
+
+    <h2>Welcome to Your Career Journey!</h2>
+
+    <p>
+        Discover your potential, identify your skills,
+        explore career opportunities and build your future
+        with our AI Based Career Guidance System.
+    </p>
+
+    <button onclick="document.getElementById('features').scrollIntoView()">
+        Explore Features
+    </button>
+
+</section>
+
+<!-- SEVEN FEATURES -->
+
+<section class="features" id="features">
+
+    <h2>Explore Our Features</h2>
+
+    <p class="intro">
+        Everything you need to plan your career journey.
+    </p>
+
+    <div class="card-container">
+
+        <div class="card">
+            <span class="number">01</span>
+            <h3>Resume Creator</h3>
+            <p>Create a professional resume
+            with your educational details,
+            skills and achievements.</p>
+        </div>
+
+        <div class="card">
+            <span class="number">02</span>
+            <h3>Job Role Suggestion</h3>
+            <p>Discover suitable job roles
+            based on your qualifications,
+            interests and skills.</p>
+        </div>
+
+        <div class="card">
+            <span class="number">03</span>
+            <h3>Dream Job & Skills Required</h3>
+            <p>Identify the important skills
+            and qualifications needed
+            for your dream job.</p>
+        </div>
+
+        <div class="card">
+            <span class="number">04</span>
+            <h3>Aptitude Test Suggestion</h3>
+            <p>Find suitable aptitude tests
+            to improve your logical,
+            numerical and analytical skills.</p>
+        </div>
+
+        <div class="card">
+            <span class="number">05</span>
+            <h3>Career Confusion Detector</h3>
+            <p>Understand your interests
+            and preferences to identify
+            suitable career directions.</p>
+        </div>
+
+        <div class="card">
+            <span class="number">06</span>
+            <h3>Project Idea Generator</h3>
+            <p>Discover creative and useful
+            project ideas based on
+            your interests and skills.</p>
+        </div>
+
+        <div class="card">
+            <span class="number">07</span>
+            <h3>Interview Readiness Checker</h3>
+            <p>Evaluate your interview
+            preparation and practice
+            important interview questions.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer id="footer">
+    <h3>AI Based Career Guidance System</h3>
+    <p>Empowering Students | Building Careers</p>
+    <p>© 2026 All Rights Reserved</p>
+</footer>
+
+</body>
+</html>
