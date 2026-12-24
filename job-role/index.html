@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AI Based Career Guidance System</title>
+
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+    <h1>AI Based Career Guidance System</h1>
+    <p>Discover Your Skills | Explore Your Future</p>
+</header>
+
+<!-- NAVIGATION -->
+
+<nav>
+    <a href="#">Home</a>
+    <a href="#features">Our Features</a>
+    <a href="#footer">About</a>
+</nav>
+
+<!-- HERO SECTION -->
+
+<section class="hero">
+
+    <h2>Welcome to Your Career Journey!</h2>
+
+    <p>
+        Discover your potential, identify your skills,
+        explore career opportunities and build your future
+        with our AI Based Career Guidance System.
+    </p>
+
+    <button id="exploreBtn">
+        Explore Features
+    </button>
+
+</section>
+
+<!-- SEVEN FEATURES -->
+
+<section class="features" id="features">
+
+    <h2>Explore Our Features</h2>
+
+    <p class="intro">
+        Everything you need to plan your career journey.
+    </p>
+
+    <div class="card-container">
+
+        <div class="card">
+            <span class="number">01</span>
+            <h3>Resume Creator</h3>
+            <p>Create a professional resume
+            with your educational details,
+            skills and achievements.</p>
+        </div>
+
+        <!-- JOB ROLE SUGGESTION -->
+
+        <div class="card" id="jobRoleCard" tabindex="0" role="button">
+            <span class="number">02</span>
+            <h3>Job Role Suggestion</h3>
+            <p>Discover suitable job roles
+            based on your qualifications,
+            interests and skills.</p>
+        </div>
+
+        <div class="card">
+            <span class="number">03</span>
+            <h3>Dream Job & Skills Required</h3>
+            <p>Identify the important skills
+            and qualifications needed
+            for your dream job.</p>
+        </div>
+
+        <div class="card">
+            <span class="number">04</span>
+            <h3>Aptitude Test Suggestion</h3>
+            <p>Find suitable aptitude tests
+            to improve your logical,
+            numerical and analytical skills.</p>
+        </div>
+
+        <div class="card">
+            <span class="number">05</span>
+            <h3>Career Confusion Detector</h3>
+            <p>Understand your interests
+            and preferences to identify
+            suitable career directions.</p>
+        </div>
+
+        <div class="card">
+            <span class="number">06</span>
+            <h3>Project Idea Generator</h3>
+            <p>Discover creative and useful
+            project ideas based on
+            your interests and skills.</p>
+        </div>
+
+        <div class="card">
+            <span class="number">07</span>
+            <h3>Interview Readiness Checker</h3>
+            <p>Evaluate your interview
+            preparation and practice
+            important interview questions.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- JOB ROLE SUGGESTION FORM -->
+
+<section class="job-section" id="jobSection">
+
+    <h2>Job Role Suggestion</h2>
+
+    <p class="intro">
+        Enter your educational details, interests and skills
+        to discover suitable job opportunities.
+    </p>
+
+    <div class="job-form">
+
+        <form id="jobForm">
+
+            <label for="course">Course Name</label>
+
+            <input type="text" id="course"
+            placeholder="Enter your course name" required>
+
+            <label for="interest">Your Interests</label>
+
+            <input type="text" id="interest"
+            placeholder="Example: Programming, Data Analysis" required>
+
+            <label for="skills">Your Skills</label>
+
+            <input type="text" id="skills"
+            placeholder="Example: Python, Java, HTML, SQL" required>
+
+            <button type="submit">
+                Suggest Jobs
+            </button>
+
+        </form>
+
+        <!-- JOB RESULTS -->
+
+        <div id="jobResults" aria-live="polite"></div>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer id="footer">
+    <h3>AI Based Career Guidance System</h3>
+    <p>Empowering Students | Building Careers</p>
+    <p>© 2026 All Rights Reserved</p>
+</footer>
+
+</body>
+</html>
