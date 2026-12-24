@@ -143,7 +143,7 @@ nav a:hover {
     background: linear-gradient(135deg, #c4b5fd, #fbcfe8);
     transform: translateY(-8px);
 }
-}
+
 
 .card:nth-child(2) {
     border-color: #e65c9c;
@@ -349,6 +349,322 @@ footer p {
     <p>Empowering Students | Building Careers</p>
     <p>© 2026 All Rights Reserved</p>
 </footer>
+<script>
+const APTITUDE_DOMAINS = {
+  logical:   { label: "Logical",   color: "#0f5c6e", soft: "#e8f2f4" },
+  numerical: { label: "Numerical", color: "#2d5da1", soft: "#ebf1fa" },
+  verbal:    { label: "Verbal",    color: "#b86b1a", soft: "#fbf1e6" },
+  creative:  { label: "Creative",  color: "#a64452", soft: "#f9ecee" },
+  technical: { label: "Technical", color: "#2f6f4e", soft: "#eaf4ee" }
+};
 
-</body>
+const aptitudeQuestions = [
+  {
+    d: "logical",
+    q: "Which number comes next? 2, 6, 12, 20, 30, ___",
+    a: ["36", "40", "42", "44"],
+    c: 2
+  },
+  {
+    d: "logical",
+    q: "All data analysts know SQL. Some SQL users are managers. Which is definitely true?",
+    a: ["All managers are analysts", "Some SQL users are data analysts", "No manager knows SQL", "All SQL users are managers"],
+    c: 1
+  },
+  {
+    d: "numerical",
+    q: "A ₹50,000 laptop has a 20% discount. What is the final price?",
+    a: ["₹38,000", "₹40,000", "₹42,000", "₹45,000"],
+    c: 1
+  },
+  {
+    d: "numerical",
+    q: "If 4 printers finish a job in 6 hours, how long will 8 identical printers take?",
+    a: ["12 hours", "4 hours", "3 hours", "2 hours"],
+    c: 2
+  },
+  {
+    d: "verbal",
+    q: "Which word is closest in meaning to 'PRAGMATIC'?",
+    a: ["Practical", "Idealistic", "Hesitant", "Complex"],
+    c: 0
+  },
+  {
+    d: "verbal",
+    q: "Thermometer is to Temperature as Barometer is to ___.",
+    a: ["Humidity", "Wind Speed", "Altitude", "Atmospheric Pressure"],
+    c: 3
+  },
+  {
+    d: "creative",
+    q: "A painted cube is cut into 27 equal smaller cubes (3×3×3). How many have NO paint?",
+    a: ["0", "1", "2", "6"],
+    c: 1
+  },
+  {
+    d: "creative",
+    q: "Which layout choice makes a mobile signup form easiest to use?",
+    a: ["20 fields on one screen", "Only placeholder text, no labels", "Clear labels with inline feedback", "Hide errors until form reset"],
+    c: 2
+  },
+  {
+    d: "technical",
+    q: "Which data structure uses LIFO (used in Undo and browser Back buttons)?",
+    a: ["Queue", "Stack", "Linked List", "Tree"],
+    c: 1
+  },
+  {
+    d: "technical",
+    q: "What is the decimal value of binary 1011?",
+    a: ["9", "10", "11", "13"],
+    c: 2
+  }
+];
+
+const careerTracks = [
+  {
+    title: "Software Engineering & Full-Stack Dev",
+    degrees: "B.E/B.Tech CSE, IT, BCA + MCA",
+    skills: ["DSA", "Web APIs", "Git", "SQL"],
+    w: { logical: 0.30, numerical: 0.15, verbal: 0.05, creative: 0.10, technical: 0.40 }
+  },
+  {
+    title: "Data Science & AI Analytics",
+    degrees: "B.Tech AI/DS, B.Sc Statistics, CSE",
+    skills: ["Python", "Statistics", "SQL", "Machine Learning"],
+    w: { logical: 0.30, numerical: 0.35, verbal: 0.05, creative: 0.05, technical: 0.25 }
+  },
+  {
+    title: "UI/UX & Product Design",
+    degrees: "B.Des, B.Sc Multimedia, CSE + Portfolio",
+    skills: ["Figma", "User Research", "Accessibility", "Prototyping"],
+    w: { logical: 0.15, numerical: 0.05, verbal: 0.20, creative: 0.45, technical: 0.15 }
+  },
+  {
+    title: "Business Analytics & Finance",
+    degrees: "B.Com, BBA, Economics, B.Tech + MBA",
+    skills: ["Excel", "Power BI", "Forecasting", "Accounting"],
+    w: { logical: 0.25, numerical: 0.40, verbal: 0.20, creative: 0.05, technical: 0.10 }
+  },
+  {
+    title: "Digital Marketing & Content Strategy",
+    degrees: "BBA Marketing, Visual Comm, Media",
+    skills: ["Copywriting", "SEO", "Analytics", "Brand Strategy"],
+    w: { logical: 0.10, numerical: 0.15, verbal: 0.35, creative: 0.35, technical: 0.05 }
+  },
+  {
+    title: "Law, Policy & Corporate Comms",
+    degrees: "BA LLB, Political Science, English",
+    skills: ["Research", "Critical Writing", "Argumentation", "Speaking"],
+    w: { logical: 0.30, numerical: 0.10, verbal: 0.45, creative: 0.10, technical: 0.05 }
+  }
+];
+
+const cards = document.querySelectorAll(".card");
+if (cards.length >= 4) {
+  cards[3].style.cursor = "pointer";
+  cards[3].addEventListener("click", startAptitudeTest);
+}
+
+function startAptitudeTest() {
+  const existing = document.getElementById("aptitudeModal");
+  if (existing) existing.remove();
+
+  let index = 0;
+  const userAnswers = Array(aptitudeQuestions.length).fill(null);
+  const domainKeys = Object.keys(APTITUDE_DOMAINS);
+
+  const modal = document.createElement("div");
+  modal.id = "aptitudeModal";
+  modal.style.cssText =
+    "position:fixed;inset:0;background:rgba(15,23,42,0.68);z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;";
+
+  const box = document.createElement("div");
+  box.style.cssText =
+    "background:#ffffff;color:#1a2429;width:100%;max-width:580px;max-height:90vh;overflow-y:auto;border-radius:16px;padding:24px;box-shadow:0 24px 60px rgba(0,0,0,0.28);position:relative;box-sizing:border-box;";
+  modal.appendChild(box);
+  document.body.appendChild(modal);
+
+  function closeModal() {
+    document.removeEventListener("keydown", onEsc);
+    modal.remove();
+  }
+  function onEsc(e) {
+    if (e.key === "Escape") closeModal();
+  }
+  document.addEventListener("keydown", onEsc);
+  modal.addEventListener("click", (e) => {
+    if (e.target === modal) closeModal();
+  });
+
+  function renderQuestion() {
+    const q = aptitudeQuestions[index];
+    const dom = APTITUDE_DOMAINS[q.d];
+    const pct = ((index + 1) / aptitudeQuestions.length) * 100;
+    const isLast = index === aptitudeQuestions.length - 1;
+
+    box.innerHTML = `
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;">
+        <span style="font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:${dom.soft};color:${dom.color};">
+          ${dom.label} · Q${index + 1} / ${aptitudeQuestions.length}
+        </span>
+        <button id="aptClose" type="button" aria-label="Close" style="border:none;background:#f1f3f5;color:#334155;width:30px;height:30px;border-radius:50%;font-size:18px;cursor:pointer;line-height:1;">×</button>
+      </div>
+
+      <div style="height:6px;background:#eceae3;border-radius:999px;overflow:hidden;margin-bottom:18px;">
+        <div style="height:100%;width:${pct}%;background:#0f5c6e;transition:width 220ms ease;"></div>
+      </div>
+
+      <h3 style="margin:0 0 18px;font-size:18px;line-height:1.4;color:#1a2429;">${q.q}</h3>
+
+      <div id="aptOptions" style="display:flex;flex-direction:column;gap:10px;margin-bottom:20px;">
+        ${q.a.map((opt, i) => {
+          const selected = userAnswers[index] === i;
+          return `
+            <button type="button" data-idx="${i}" style="text-align:left;padding:12px 14px;border-radius:10px;border:1.5px solid ${selected ? "#0f5c6e" : "#d8d5cc"};background:${selected ? "#e8f2f4" : "#ffffff"};color:#1a2429;font-size:14.5px;cursor:pointer;display:flex;align-items:center;gap:10px;">
+              <span style="width:24px;height:24px;border-radius:6px;background:${selected ? "#0f5c6e" : "#efede6"};color:${selected ? "#fff" : "#536169"};font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;">
+                ${String.fromCharCode(65 + i)}
+              </span>
+              <span>${opt}</span>
+            </button>
+          `;
+        }).join("")}
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:14px;border-top:1px solid #e5e2d9;">
+        <button id="aptPrev" type="button" ${index === 0 ? "disabled" : ""} style="padding:9px 16px;border-radius:8px;border:1px solid #cbc6b8;background:#fff;color:#1a2429;font-size:13.5px;font-weight:600;cursor:${index === 0 ? "not-allowed" : "pointer"};opacity:${index === 0 ? "0.45" : "1"};">
+          Previous
+        </button>
+        <button id="aptNext" type="button" style="padding:9px 18px;border-radius:8px;border:none;background:#0f5c6e;color:#fff;font-size:13.5px;font-weight:600;cursor:pointer;">
+          ${isLast ? "View Career Suggestions" : "Next Question"}
+        </button>
+      </div>
+    `;
+
+    box.querySelector("#aptClose").addEventListener("click", closeModal);
+    box.querySelectorAll("#aptOptions button").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        userAnswers[index] = Number(btn.dataset.idx);
+        renderQuestion();
+      });
+    });
+    box.querySelector("#aptPrev").addEventListener("click", () => {
+      if (index > 0) {
+        index -= 1;
+        renderQuestion();
+      }
+    });
+    box.querySelector("#aptNext").addEventListener("click", () => {
+      if (userAnswers[index] === null) {
+        alert("Please select an answer before continuing.");
+        return;
+      }
+      if (!isLast) {
+        index += 1;
+        renderQuestion();
+      } else {
+        renderResults();
+      }
+    });
+  }
+
+  function renderResults() {
+    const stats = {};
+    domainKeys.forEach((k) => { stats[k] = { correct: 0, total: 0, pct: 0 }; });
+
+    let totalScore = 0;
+    aptitudeQuestions.forEach((q, i) => {
+      stats[q.d].total += 1;
+      if (userAnswers[i] === q.c) {
+        stats[q.d].correct += 1;
+        totalScore += 1;
+      }
+    });
+
+    domainKeys.forEach((k) => {
+      stats[k].pct = Math.round((stats[k].correct / stats[k].total) * 100);
+    });
+
+    const ranked = careerTracks
+      .map((career) => {
+        const match = domainKeys.reduce((sum, k) => sum + stats[k].pct * career.w[k], 0);
+        return { ...career, match: Math.round(match) };
+      })
+      .sort((a, b) => b.match - a.match);
+
+    const overallPct = Math.round((totalScore / aptitudeQuestions.length) * 100);
+    const barsHtml = domainKeys.map((k) => {
+      const dom = APTITUDE_DOMAINS[k];
+      const s = stats[k];
+      return `
+        <div style="margin-bottom:8px;">
+          <div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:3px;">
+            <strong style="color:#1a2429;">${dom.label}</strong>
+            <span style="color:#536169;">${s.correct}/${s.total} (${s.pct}%)</span>
+          </div>
+          <div style="height:7px;background:#eceae3;border-radius:999px;overflow:hidden;">
+            <div style="height:100%;width:${s.pct}%;background:${dom.color};border-radius:999px;"></div>
+          </div>
+        </div>
+      `;
+    }).join("");
+
+    const topHtml = ranked.slice(0, 3).map((c, idx) => `
+      <div style="border:1px solid ${idx === 0 ? "#0f5c6e" : "#e0ddd3"};background:${idx === 0 ? "#e8f2f4" : "#f7f6f2"};border-radius:12px;padding:12px 14px;margin-bottom:10px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
+          <strong style="font-size:14.5px;color:#1a2429;">${idx === 0 ? "★ " : ""}${c.title}</strong>
+          <span style="font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:${idx === 0 ? "#0f5c6e" : "#fff"};color:${idx === 0 ? "#fff" : "#1a2429"};white-space:nowrap;">
+            ${c.match}% match
+          </span>
+        </div>
+        <div style="font-size:12.5px;color:#536169;margin-bottom:6px;">Degrees: ${c.degrees}</div>
+        <div style="display:flex;flex-wrap:wrap;gap:5px;">
+          ${c.skills.map((sk) => `<span style="font-size:11.5px;padding:2px 8px;border-radius:5px;background:#fff;border:1px solid #dcd9cf;color:#334155;">${sk}</span>`).join("")}
+        </div>
+      </div>
+    `).join("");
+
+    box.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px;">
+        <div>
+          <div style="font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:#0f5c6e;">Aptitude Result</div>
+          <h3 style="margin:2px 0 0;font-size:21px;color:#1a2429;">Score: ${totalScore} / ${aptitudeQuestions.length} (${overallPct}%)</h3>
+        </div>
+        <button id="aptClose" type="button" aria-label="Close" style="border:none;background:#f1f3f5;color:#334155;width:30px;height:30px;border-radius:50%;font-size:18px;cursor:pointer;line-height:1;">×</button>
+      </div>
+
+      ${totalScore === 0 ? `<p style="font-size:13px;color:#b23a48;background:#fbecef;padding:10px 12px;border-radius:8px;margin:0 0 14px;">No correct answers yet — try retaking the test carefully to get personalized career rankings!</p>` : ""}
+
+      <div style="margin-bottom:16px;">
+        <div style="font-size:13px;font-weight:700;margin-bottom:8px;color:#1a2429;">Skill Breakdown</div>
+        ${barsHtml}
+      </div>
+
+      <div style="margin-bottom:16px;">
+        <div style="font-size:13px;font-weight:700;margin-bottom:8px;color:#1a2429;">Recommended Careers</div>
+        ${topHtml}
+      </div>
+
+      <div style="display:flex;justify-content:flex-end;gap:10px;padding-top:12px;border-top:1px solid #e5e2d9;">
+        <button id="aptRetake" type="button" style="padding:9px 16px;border-radius:8px;border:1px solid #cbc6b8;background:#fff;color:#1a2429;font-size:13.5px;font-weight:600;cursor:pointer;">Retake Test</button>
+        <button id="aptDone" type="button" style="padding:9px 18px;border-radius:8px;border:none;background:#0f5c6e;color:#fff;font-size:13.5px;font-weight:600;cursor:pointer;">Close</button>
+      </div>
+    `;
+
+    box.querySelector("#aptClose").addEventListener("click", closeModal);
+    box.querySelector("#aptDone").addEventListener("click", closeModal);
+    box.querySelector("#aptRetake").addEventListener("click", () => {
+      index = 0;
+      userAnswers.fill(null);
+      renderQuestion();
+    });
+  }
+
+  renderQuestion();
+}
+
+window.startAptitudeTest = startAptitudeTest;
+</script>
+ </body>
 </html>
+
