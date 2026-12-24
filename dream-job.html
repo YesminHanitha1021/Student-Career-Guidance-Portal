@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dream Job and Skill Requirements</title>
+
+    <style>
+
+        body {
+
+            font-family: Arial, sans-serif;
+
+            background: #f0f4ff;
+
+            margin: 0;
+
+            padding: 30px;
+
+        }
+
+        .container {
+
+            max-width: 650px;
+
+            margin: auto;
+
+            background: white;
+
+            padding: 30px;
+
+            border-radius: 12px;
+
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+
+        }
+
+        h1 {
+
+            text-align: center;
+
+            color: #243b73;
+
+        }
+
+        p {
+
+            text-align: center;
+
+            color: #555;
+
+        }
+
+        label {
+
+            display: block;
+
+            margin-top: 20px;
+
+            font-weight: bold;
+
+        }
+
+        input, select {
+
+            width: 100%;
+
+            padding: 12px;
+
+            margin-top: 8px;
+
+            box-sizing: border-box;
+
+            border: 1px solid #ccc;
+
+            border-radius: 6px;
+
+        }
+
+        button {
+
+            width: 100%;
+
+            padding: 13px;
+
+            margin-top: 22px;
+
+            background: #243b73;
+
+            color: white;
+
+            border: none;
+
+            border-radius: 6px;
+
+            cursor: pointer;
+
+            font-size: 16px;
+
+        }
+
+        #result {
+
+            display: none;
+
+            margin-top: 25px;
+
+            padding: 20px;
+
+            background: #eef3ff;
+
+            border-radius: 8px;
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Dream Job & Skill Requirements</h1>
+
+    <p>Discover the skills needed to achieve your dream career!</p>
+
+    <label>Enter Your Name</label>
+
+    <input type="text" id="studentName" placeholder="Enter your name">
+
+    <label>Select Your Dream Job</label>
+
+    <select id="job">
+
+        <option value="">-- Select Your Dream Job --</option>
+
+        <option value="developer">Software Developer</option>
+
+        <option value="designer">Graphic Designer</option>
+
+        <option value="data">Data Analyst</option>
+
+        <option value="marketing">Digital Marketer</option>
+
+        <option value="teacher">Teacher</option>
+
+        <option value="doctor">Doctor</option>
+
+        <option value="accountant">Accountant</option>
+
+    </select>
+
+    <button onclick="showSkills()">Find Required Skills</button>
+
+    <div id="result"></div>
+
+</div>
+
+<script>
+
+function showSkills() {
+
+    let name = document.getElementById("studentName").value;
+
+    let job = document.getElementById("job").value;
+
+    if (name.trim() === "" || job === "") {
+
+        alert("Please enter your name and select your dream job.");
+
+        return;
+
+    }
+
+    let skills = {
+
+        developer: [
+
+            "HTML, CSS and JavaScript",
+
+            "Programming Knowledge",
+
+            "Problem Solving",
+
+            "Logical Thinking",
+
+            "Communication Skills"
+
+        ],
+
+        designer: [
+
+            "Creativity",
+
+            "Graphic Design",
+
+            "Adobe Photoshop",
+
+            "Canva",
+
+            "Colour Theory"
+
+        ],
+
+        data: [
+
+            "Microsoft Excel",
+
+            "SQL",
+
+            "Python",
+
+            "Data Analysis",
+
+            "Problem Solving"
+
+        ],
+
+        marketing: [
+
+            "Social Media Marketing",
+
+            "SEO Knowledge",
+
+            "Content Creation",
+
+            "Communication Skills",
+
+            "Creativity"
+
+        ],
+
+        teacher: [
+
+            "Communication Skills",
+
+            "Subject Knowledge",
+
+            "Patience",
+
+            "Classroom Management",
+
+            "Leadership"
+
+        ],
+
+        doctor: [
+
+            "Medical Knowledge",
+
+            "Communication Skills",
+
+            "Critical Thinking",
+
+            "Decision Making",
+
+            "Empathy"
+
+        ],
+
+        accountant: [
+
+            "Accounting Knowledge",
+
+            "Microsoft Excel",
+
+            "Financial Analysis",
+
+            "Attention to Detail",
+
+            "Mathematical Skills"
+
+        ]
+
+    };
+
+    let jobNames = {
+
+        developer: "Software Developer",
+
+        designer: "Graphic Designer",
+
+        data: "Data Analyst",
+
+        marketing: "Digital Marketer",
+
+        teacher: "Teacher",
+
+        doctor: "Doctor",
+
+        accountant: "Accountant"
+
+    };
+
+    let result = document.getElementById("result");
+
+    result.innerHTML =
+
+        "<h2>Hello, " + name + "!</h2>" +
+
+        "<h3>Your Dream Job: " + jobNames[job] + "</h3>" +
+
+        "<h3>Required Skills:</h3>" +
+
+        "<ul>" +
+
+        skills[job].map(skill => "<li>" + skill + "</li>").join("") +
+
+        "</ul>" +
+
+        "<p>Start learning these skills to achieve your dream career!</p>";
+
+    result.style.display = "block";
+}
+
+</script>
+
+</body>
+
+</html>
