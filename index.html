@@ -359,6 +359,7 @@ const APTITUDE_DOMAINS = {
 };
 
 const aptitudeQuestions = [
+  // Logical (5)
   {
     d: "logical",
     q: "Which number comes next? 2, 6, 12, 20, 30, ___",
@@ -372,10 +373,30 @@ const aptitudeQuestions = [
     c: 1
   },
   {
+    d: "logical",
+    q: "In a line of 15 students, Priya is 6th from the left and Karthik is 5th from the right. How many stand between them?",
+    a: ["4", "3", "5", "6"],
+    c: 0
+  },
+  {
+    d: "logical",
+    q: "If CAT is coded as DBU, how is DOG coded in the same pattern?",
+    a: ["CPH", "EOH", "EOG", "EPH"],
+    c: 3
+  },
+  {
+    d: "logical",
+    q: "Find the odd one out: Triangle, Square, Circle, Cube.",
+    a: ["Triangle", "Square", "Circle", "Cube"],
+    c: 3
+  },
+
+  // Numerical (5)
+  {
     d: "numerical",
     q: "A ₹50,000 laptop has a 20% discount. What is the final price?",
-    a: ["₹38,000", "₹40,000", "₹42,000", "₹45,000"],
-    c: 1
+    a: ["₹40,000", "₹38,000", "₹42,000", "₹45,000"],
+    c: 0
   },
   {
     d: "numerical",
@@ -383,6 +404,26 @@ const aptitudeQuestions = [
     a: ["12 hours", "4 hours", "3 hours", "2 hours"],
     c: 2
   },
+  {
+    d: "numerical",
+    q: "A train travels at 80 km/h. How long will it take to cover 240 km?",
+    a: ["2.5 hours", "3 hours", "3.5 hours", "4 hours"],
+    c: 1
+  },
+  {
+    d: "numerical",
+    q: "What is the average of 12, 18, 24, 30, and 36?",
+    a: ["20", "22", "26", "24"],
+    c: 3
+  },
+  {
+    d: "numerical",
+    q: "A book bought for ₹200 is sold for ₹250. What is the profit percentage?",
+    a: ["25%", "20%", "30%", "50%"],
+    c: 0
+  },
+
+  // Verbal (5)
   {
     d: "verbal",
     q: "Which word is closest in meaning to 'PRAGMATIC'?",
@@ -396,10 +437,30 @@ const aptitudeQuestions = [
     c: 3
   },
   {
+    d: "verbal",
+    q: "Choose the grammatically correct sentence for a formal report.",
+    a: ["The team have completed their analysis yesterday.", "The team completed its analysis yesterday.", "The team complete its analysis yesterday.", "The team was completed their analysis yesterday."],
+    c: 1
+  },
+  {
+    d: "verbal",
+    q: "Choose the word OPPOSITE in meaning to 'SCARCE'.",
+    a: ["Rare", "Limited", "Abundant", "Hidden"],
+    c: 2
+  },
+  {
+    d: "verbal",
+    q: "Which word means 'speaking or writing clearly and briefly'?",
+    a: ["Vague", "Verbose", "Hasty", "Concise"],
+    c: 3
+  },
+
+  // Creative (5)
+  {
     d: "creative",
     q: "A painted cube is cut into 27 equal smaller cubes (3×3×3). How many have NO paint?",
-    a: ["0", "1", "2", "6"],
-    c: 1
+    a: ["1", "0", "2", "6"],
+    c: 0
   },
   {
     d: "creative",
@@ -407,6 +468,26 @@ const aptitudeQuestions = [
     a: ["20 fields on one screen", "Only placeholder text, no labels", "Clear labels with inline feedback", "Hide errors until form reset"],
     c: 2
   },
+  {
+    d: "creative",
+    q: "Which color pairing gives the best readability for long body text?",
+    a: ["Yellow on white", "Dark charcoal on off-white", "Light blue on gray", "Red on bright green"],
+    c: 1
+  },
+  {
+    d: "creative",
+    q: "What is the main purpose of creating a wireframe before coding a website?",
+    a: ["Finalize photo colors", "Write database queries", "Buy a domain name", "Plan layout & user flow quickly"],
+    c: 3
+  },
+  {
+    d: "creative",
+    q: "If you rotate the capital letter 'N' by 90° clockwise, which letter does it look most like?",
+    a: ["M", "Z", "W", "H"],
+    c: 1
+  },
+
+  // Technical (5)
   {
     d: "technical",
     q: "Which data structure uses LIFO (used in Undo and browser Back buttons)?",
@@ -417,6 +498,24 @@ const aptitudeQuestions = [
     d: "technical",
     q: "What is the decimal value of binary 1011?",
     a: ["9", "10", "11", "13"],
+    c: 2
+  },
+  {
+    d: "technical",
+    q: "Which HTTP status code means a requested web page was NOT FOUND?",
+    a: ["404", "200", "301", "500"],
+    c: 0
+  },
+  {
+    d: "technical",
+    q: "A database query runs inside a loop 1,000 times, slowing a site. What is the best first fix?",
+    a: ["Change spinner colors", "Increase title font size", "Uppercase all variables", "Batch the query & add indexing"],
+    c: 3
+  },
+  {
+    d: "technical",
+    q: "Which SQL clause filters rows returned by a SELECT query?",
+    a: ["ORDER BY", "GROUP BY", "WHERE", "JOIN"],
     c: 2
   }
 ];
