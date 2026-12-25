@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Career Confusion Detector | AI Based Career Guidance System</title>
+<link rel="stylesheet" href="./career-confusion.css">
+</head>
+
+<body>
+
+<!-- HEADER (Matches Portal Theme) -->
+<header>
+    <h1>AI Based Career Guidance System</h1>
+    <p>Discover Your Skills | Explore Your Future</p>
+</header>
+
+<!-- STICKY NAVIGATION -->
+<nav aria-label="Primary navigation">
+    <a href="./index.html">Home</a>
+    <a href="./index.html#features">Our Features</a>
+    <a href="./career-confusion.html" class="active" aria-current="page">Confusion Detector</a>
+    <a href="./index.html#footer">About</a>
+</nav>
+
+<!-- MAIN CONTENT -->
+<main class="ccd-main">
+
+    <!-- BREADCRUMB -->
+    <div class="ccd-breadcrumb">
+        <a href="./index.html#features">&larr; Back to All Features</a>
+        <span class="ccd-badge-pill">Feature 05</span>
+    </div>
+
+    <!-- INTRO SECTION -->
+    <section id="intro-section" class="ccd-card ccd-intro" aria-labelledby="intro-heading">
+        <div class="ccd-intro-tag">Self-Assessment Tool</div>
+        <h2 id="intro-heading">Career Confusion Detector</h2>
+        <p class="ccd-lead">
+            Not sure which career path fits you best? Answer 12 quick questions to measure
+            your confusion level, uncover what is holding you back, and get matched with
+            beginner-friendly career directions and a practical action plan.
+        </p>
+
+        <div class="ccd-meta-grid">
+            <div class="ccd-meta-item">
+                <strong>12</strong>
+                <span>Quick questions</span>
+            </div>
+            <div class="ccd-meta-item">
+                <strong>~2 min</strong>
+                <span>Estimated time</span>
+            </div>
+            <div class="ccd-meta-item">
+                <strong>100% Private</strong>
+                <span>Runs in your browser</span>
+            </div>
+        </div>
+
+        <div class="ccd-dimensions-preview">
+            <h3>What This Check Measures</h3>
+            <div class="ccd-dimension-chips">
+                <span>1. Interest Clarity</span>
+                <span>2. Strengths &amp; Confidence</span>
+                <span>3. Confusion Triggers</span>
+                <span>4. Work Priorities</span>
+            </div>
+        </div>
+
+        <div class="ccd-actions-row">
+            <button type="button" id="start-btn" class="ccd-btn ccd-btn-primary">
+                Start Assessment
+            </button>
+            <button type="button" id="view-saved-btn" class="ccd-btn ccd-btn-secondary" hidden>
+                View Last Result
+            </button>
+        </div>
+
+        <p class="ccd-disclaimer">
+            No account or backend required. Your answers stay locally in your browser.
+        </p>
+    </section>
+
+    <!-- QUIZ SECTION -->
+    <section id="quiz-section" class="ccd-card ccd-quiz" hidden aria-live="polite">
+        <div class="ccd-quiz-header">
+            <div class="ccd-quiz-top">
+                <span id="question-dimension" class="ccd-dimension-label">Interest Clarity</span>
+                <span id="question-counter" class="ccd-counter">Question 1 of 12</span>
+            </div>
+            <div class="ccd-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="8" id="quiz-progress-bar">
+                <div class="ccd-progress-fill" id="quiz-progress-fill"></div>
+            </div>
+        </div>
+
+        <div class="ccd-question-body">
+            <h2 id="question-text" class="ccd-question-title"></h2>
+            <p id="question-helper" class="ccd-question-helper" hidden></p>
+            <div id="options-container" class="ccd-options"></div>
+            <p id="validation-msg" class="ccd-validation" role="alert" hidden></p>
+        </div>
+
+        <div class="ccd-quiz-footer">
+            <button type="button" id="prev-btn" class="ccd-btn ccd-btn-ghost">
+                &larr; Previous
+            </button>
+            <button type="button" id="restart-quiz-btn" class="ccd-btn ccd-btn-link">
+                Reset
+            </button>
+            <button type="button" id="next-btn" class="ccd-btn ccd-btn-primary">
+                Next &rarr;
+            </button>
+        </div>
+    </section>
+
+    <!-- RESULTS SECTION -->
+    <section id="results-section" class="ccd-results" hidden aria-live="polite">
+
+        <!-- SUMMARY & METER -->
+        <div class="ccd-card ccd-result-hero">
+            <div class="ccd-result-badge-row">
+                <span id="result-level-badge" class="ccd-level-badge">Moderate Confusion</span>
+                <span id="result-timestamp" class="ccd-timestamp"></span>
+            </div>
+
+            <div class="ccd-score-row">
+                <div class="ccd-score-number-wrap">
+                    <span id="confusion-score" class="ccd-score-number">0%</span>
+                    <span class="ccd-score-label">Confusion Index</span>
+                </div>
+                <div class="ccd-score-details">
+                    <h2 id="result-headline"></h2>
+                    <p id="result-summary"></p>
+                </div>
+            </div>
+
+            <div class="ccd-meter-wrap">
+                <div class="ccd-meter-track" role="img" id="confusion-meter-label" aria-label="Confusion level meter">
+                    <div class="ccd-meter-fill" id="confusion-meter-fill"></div>
+                </div>
+                <div class="ccd-meter-scale">
+                    <span>0% Focused</span>
+                    <span>50% Exploring</span>
+                    <span>100% Confused</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- PILLAR BREAKDOWN -->
+        <div class="ccd-card">
+            <h3>Clarity Breakdown</h3>
+            <p class="ccd-section-sub">Higher bars mean stronger clarity in that area; lower bars show where to focus first.</p>
+            <div id="breakdown-container" class="ccd-breakdown-grid"></div>
+        </div>
+
+        <!-- ROOT CAUSES -->
+        <div class="ccd-card">
+            <h3>Why You Might Feel Stuck</h3>
+            <p class="ccd-section-sub">Key patterns detected from your answers, with practical ways to handle each.</p>
+            <div id="reasons-container" class="ccd-reasons-grid"></div>
+        </div>
+
+        <!-- SUGGESTED CAREER DIRECTIONS -->
+        <div class="ccd-card">
+            <h3>Top Suggested Career Directions</h3>
+            <p id="directions-subtitle" class="ccd-section-sub">Based on your interests, natural strengths, and work preferences.</p>
+            <div id="directions-container" class="ccd-directions-grid"></div>
+        </div>
+
+        <!-- ACTION PLAN -->
+        <div class="ccd-card">
+            <h3>Your Next-Step Action Plan</h3>
+            <p class="ccd-section-sub">Small, low-pressure steps you can try over the next 2 to 4 weeks.</p>
+            <ol id="action-plan-container" class="ccd-action-list"></ol>
+
+            <div class="ccd-portal-links">
+                <h4>Continue Exploring on the Portal</h4>
+                <div class="ccd-portal-link-grid">
+                    <a href="./index.html#features" class="ccd-mini-link">
+                        <span>02</span>
+                        <div>
+                            <strong>Job Role Suggestion</strong>
+                            <small>Explore roles matching your skills</small>
+                        </div>
+                    </a>
+                    <a href="./index.html#features" class="ccd-mini-link">
+                        <span>03</span>
+                        <div>
+                            <strong>Dream Job &amp; Skills</strong>
+                            <small>Check required qualifications</small>
+                        </div>
+                    </a>
+                    <a href="./index.html#features" class="ccd-mini-link">
+                        <span>04</span>
+                        <div>
+                            <strong>Aptitude Test Suggestion</strong>
+                            <small>Validate your analytical strengths</small>
+                        </div>
+                    </a>
+                    <a href="./index.html#features" class="ccd-mini-link">
+                        <span>06</span>
+                        <div>
+                            <strong>Project Idea Generator</strong>
+                            <small>Test a direction with a mini-project</small>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- RESULT ACTIONS -->
+        <div class="ccd-result-actions no-print">
+            <button type="button" id="print-btn" class="ccd-btn ccd-btn-primary">
+                Print / Save Summary
+            </button>
+            <button type="button" id="copy-btn" class="ccd-btn ccd-btn-secondary">
+                Copy Summary
+            </button>
+            <button type="button" id="retake-btn" class="ccd-btn ccd-btn-ghost">
+                Retake Assessment
+            </button>
+        </div>
+        <p id="copy-feedback" class="ccd-copy-feedback no-print" role="status" hidden></p>
+
+    </section>
+
+</main>
+
+<!-- FOOTER (Matches Portal Theme) -->
+<footer id="footer">
+    <h3>AI Based Career Guidance System</h3>
+    <p>Empowering Students | Building Careers</p>
+    <p>&copy; 2026 All Rights Reserved</p>
+</footer>
+
+<script src="./career-confusion.js" defer></script>
+</body>
+</html>
