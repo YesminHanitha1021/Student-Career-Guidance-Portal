@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project Idea Generator | AI Based Career Guidance System</title>
+  <link rel="stylesheet" href="css/idea-generator.css">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="header-inner">
+      <p class="eyebrow">Feature 06 · Student Career Guidance Portal</p>
+      <h1>Project Idea Generator</h1>
+      <p class="subtitle">
+        Discover creative, resume-worthy project ideas tailored to your domain, skills, difficulty level, and timeline.
+      </p>
+    </div>
+  </header>
+
+  <!-- NAVIGATION -->
+  <nav class="site-nav" aria-label="Primary navigation">
+    <div class="nav-inner">
+      <a href="index.html">← Home</a>
+      <a href="index.html#features">All Features</a>
+      <a href="#generator" class="active">Idea Generator</a>
+      <a href="#saved-section" id="navSavedLink">Saved (<span id="navSavedCount">0</span>)</a>
+    </div>
+  </nav>
+
+  <main class="container" id="generator">
+
+    <!-- FILTERS PANEL -->
+    <section class="panel filters-panel" aria-labelledby="filters-heading">
+      <div class="panel-header">
+        <div>
+          <h2 id="filters-heading">Customize Your Project Search</h2>
+          <p class="panel-desc">Choose your interests and skills to get ranked project matches, or generate a brand-new custom blueprint.</p>
+        </div>
+        <button type="button" id="openCustomBtn" class="btn btn-outline-accent">
+          + Custom Idea Blueprint
+        </button>
+      </div>
+
+      <div class="filter-grid">
+        <div class="field">
+          <label for="domainSelect">Domain / Interest</label>
+          <select id="domainSelect">
+            <option value="all">All Domains</option>
+            <option value="Web Development">Web Development</option>
+            <option value="AI & ML">AI &amp; Machine Learning</option>
+            <option value="Data Science">Data Science &amp; Analytics</option>
+            <option value="Mobile App">Mobile App Development</option>
+            <option value="Cybersecurity">Cybersecurity</option>
+            <option value="IoT & Embedded">IoT &amp; Embedded Systems</option>
+            <option value="Cloud & DevOps">Cloud &amp; DevOps</option>
+            <option value="EdTech & Social">EdTech &amp; Social Impact</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="difficultySelect">Difficulty Level</label>
+          <select id="difficultySelect">
+            <option value="all">All Levels</option>
+            <option value="Beginner">Beginner (Mini-Project)</option>
+            <option value="Intermediate">Intermediate (Hackathon / Sem)</option>
+            <option value="Advanced">Advanced (Final-Year Capstone)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="teamSelect">Team Size</label>
+          <select id="teamSelect">
+            <option value="all">Any Size</option>
+            <option value="Solo">Solo (1)</option>
+            <option value="Duo">Duo (2)</option>
+            <option value="Team">Team (3–4)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="durationSelect">Estimated Duration</label>
+          <select id="durationSelect">
+            <option value="all">Any Duration</option>
+            <option value="Weekend">Weekend (1–3 days)</option>
+            <option value="Short">1–2 Weeks</option>
+            <option value="Medium">1 Month</option>
+            <option value="Capstone">Semester / Capstone</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field search-field">
+        <label for="searchInput">Keyword Search</label>
+        <input type="search" id="searchInput" placeholder="Search by topic, problem, or tech (e.g., attendance, chatbot, React, healthcare)...">
+      </div>
+
+      <div class="skills-block">
+        <div class="skills-label-row">
+          <span class="skills-label">Preferred Skills / Tech Stack</span>
+          <span class="skills-hint">Select any you know or want to learn</span>
+        </div>
+        <div class="skill-chips" id="skillChips" role="group" aria-label="Preferred skills">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <div class="actions-bar">
+        <button type="button" id="generateBtn" class="btn btn-primary">Generate Best Ideas</button>
+        <button type="button" id="surpriseBtn" class="btn btn-secondary">Surprise Me</button>
+        <button type="button" id="resetBtn" class="btn btn-ghost">Reset Filters</button>
+      </div>
+    </section>
+
+    <!-- VIEW TABS & STATS -->
+    <section class="results-toolbar" id="saved-section">
+      <div class="view-tabs" role="tablist" aria-label="Project views">
+        <button type="button" role="tab" aria-selected="true" id="tabExplore" class="tab active">
+          Explore Ideas <span class="tab-count" id="exploreCount">0</span>
+        </button>
+        <button type="button" role="tab" aria-selected="false" id="tabSaved" class="tab">
+          Saved Shortlist <span class="tab-count" id="savedCount">0</span>
+        </button>
+      </div>
+      <div class="toolbar-meta">
+        <span id="resultsSummary" aria-live="polite">Showing all curated project ideas</span>
+        <label class="sort-label" for="sortSelect">Sort:
+          <select id="sortSelect">
+            <option value="match">Best Match</option>
+            <option value="difficulty">Difficulty (Low → High)</option>
+            <option value="title">Title (A–Z)</option>
+          </select>
+        </label>
+      </div>
+    </section>
+
+    <!-- IDEAS GRID -->
+    <section aria-label="Generated project ideas">
+      <div class="ideas-grid" id="ideasGrid">
+        <!-- Cards rendered by JS -->
+      </div>
+
+      <div class="empty-state hidden" id="emptyState">
+        <div class="empty-icon" aria-hidden="true">?</div>
+        <h3 id="emptyTitle">No matching projects found</h3>
+        <p id="emptyDesc">Try loosening one or two filters, or generate a custom idea blueprint tailored to your exact combination.</p>
+        <div class="empty-actions">
+          <button type="button" id="emptyResetBtn" class="btn btn-ghost">Reset Filters</button>
+          <button type="button" id="emptyCustomBtn" class="btn btn-primary">Build Custom Idea</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <h3>AI Based Career Guidance System</h3>
+    <p>Empowering Students | Building Careers</p>
+    <p>© 2026 All Rights Reserved</p>
+  </footer>
+
+  <!-- PROJECT DETAILS MODAL -->
+  <div class="modal-backdrop hidden" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-top">
+        <div class="modal-badges" id="modalBadges"></div>
+        <button type="button" class="icon-close" id="modalCloseBtn" aria-label="Close project details">×</button>
+      </div>
+      <h2 id="modalTitle">Project Title</h2>
+      <p class="modal-problem" id="modalProblem"></p>
+
+      <div class="modal-meta-strip" id="modalMetaStrip"></div>
+
+      <div class="modal-section">
+        <h3>Recommended Tech Stack</h3>
+        <div class="tag-row" id="modalStack"></div>
+      </div>
+
+      <div class="modal-section">
+        <h3>Core MVP Features <span class="muted">(click to track progress)</span></h3>
+        <ul class="checklist" id="modalFeatures"></ul>
+      </div>
+
+      <div class="modal-section">
+        <h3>Step-by-Step Build Roadmap</h3>
+        <ol class="roadmap-list" id="modalRoadmap"></ol>
+      </div>
+
+      <div class="modal-section">
+        <h3>Stretch Goals</h3>
+        <ul class="stretch-list" id="modalStretch"></ul>
+      </div>
+
+      <div class="modal-section resume-box">
+        <div class="resume-box-header">
+          <h3>Sample Resume Bullet Point</h3>
+          <button type="button" id="copyBulletBtn" class="btn btn-small btn-ghost">Copy Bullet</button>
+        </div>
+        <p id="modalResumeBullet"></p>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" id="modalSaveBtn" class="btn btn-secondary">Save Idea</button>
+        <button type="button" id="copySummaryBtn" class="btn btn-outline-accent">Copy Summary</button>
+        <button type="button" id="downloadMdBtn" class="btn btn-primary">Download Roadmap (.md)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CUSTOM IDEA GENERATOR MODAL -->
+  <div class="modal-backdrop hidden" id="customModal" role="dialog" aria-modal="true" aria-labelledby="customModalTitle">
+    <div class="modal-card modal-compact">
+      <div class="modal-top">
+        <span class="badge badge-domain">Custom Synthesizer</span>
+        <button type="button" class="icon-close" id="customCloseBtn" aria-label="Close custom idea generator">×</button>
+      </div>
+      <h2 id="customModalTitle">Build a Custom Idea Blueprint</h2>
+      <p class="panel-desc">Pick a target audience and domain — we will synthesize a unique project concept with MVP features, roadmap, and resume bullet.</p>
+
+      <form id="customIdeaForm" class="custom-form">
+        <div class="field">
+          <label for="customDomain">Domain</label>
+          <select id="customDomain">
+            <option value="Web Development">Web Development</option>
+            <option value="AI & ML">AI &amp; Machine Learning</option>
+            <option value="Data Science">Data Science &amp; Analytics</option>
+            <option value="Mobile App">Mobile App Development</option>
+            <option value="Cybersecurity">Cybersecurity</option>
+            <option value="IoT & Embedded">IoT &amp; Embedded Systems</option>
+            <option value="Cloud & DevOps">Cloud &amp; DevOps</option>
+            <option value="EdTech & Social">EdTech &amp; Social Impact</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="customAudience">Target Users</label>
+          <select id="customAudience">
+            <option value="College Students">College Students</option>
+            <option value="Small Local Businesses">Small Local Businesses</option>
+            <option value="Teachers & Mentors">Teachers &amp; Mentors</option>
+            <option value="Senior Citizens">Senior Citizens</option>
+            <option value="Hospital / Healthcare Staff">Hospital / Healthcare Staff</option>
+            <option value="Commuters & Travelers">Commuters &amp; Travelers</option>
+            <option value="Environment & Farmers">Environment &amp; Farmers</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="customDifficulty">Difficulty</label>
+          <select id="customDifficulty">
+            <option value="Beginner">Beginner</option>
+            <option value="Intermediate" selected>Intermediate</option>
+            <option value="Advanced">Advanced</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="customTech">Primary Tech (comma-separated)</label>
+          <input type="text" id="customTech" placeholder="e.g., HTML/CSS/JS, Python, SQL">
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" id="customCancelBtn" class="btn btn-ghost">Cancel</button>
+          <button type="submit" class="btn btn-primary">Generate Blueprint</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/idea-generator.js"></script>
+</body>
+</html>
