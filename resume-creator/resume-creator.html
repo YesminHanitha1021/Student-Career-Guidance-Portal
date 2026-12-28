@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Resume Creator</title>
+
+    <link rel="stylesheet" href="resume-creator.css">
+</head>
+<body>
+
+    <header>
+        <h1>AI Resume Creator</h1>
+        <p>Create your professional resume easily</p>
+    </header>
+
+    <main>
+        <section class="resume-container">
+            <h2>Build Your Resume</h2>
+            <p>Fill in your details to create your resume.</p>
+
+            <form id="resumeForm">
+
+                <h3>Personal Information</h3>
+
+                <label for="fullName">Full Name</label>
+                <input type="text" id="fullName" placeholder="Enter your name">
+
+                <label for="email">Email Address</label>
+                <input type="email" id="email" placeholder="Enter your email">
+
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" placeholder="Enter your phone number">
+
+                <label for="address">Address</label>
+                <textarea id="address" placeholder="Enter your address"></textarea>
+
+                <h3>Career Objective</h3>
+                <textarea id="objective" placeholder="Write your career objective"></textarea>
+
+                <h3>Education Details</h3>
+                <textarea id="education" placeholder="Enter your education details"></textarea>
+
+                <h3>Technical Skills</h3>
+                <textarea id="skills" placeholder="Enter your technical skills"></textarea>
+
+                <h3>Internship Details</h3>
+                <textarea id="internship" placeholder="Enter your internship details"></textarea>
+
+                <h3>Project Details</h3>
+                <textarea id="projects" placeholder="Enter your project details"></textarea>
+
+                <h3>Soft Skills</h3>
+                <textarea id="softSkills" placeholder="Enter your soft skills"></textarea>
+
+                <h3>Certifications</h3>
+                <textarea id="certifications" placeholder="Enter your certifications"></textarea>
+
+                <button type="button" id="generateBtn">Generate Resume</button>
+                <button type="button" id="downloadBtn" onclick="window.print()">
+    Download Resume as PDF
+</button>
+
+            </form>
+
+
+            <section id="resumePreview">
+                <h2>Resume Preview</h2>
+                <div id="previewContent">
+                    Your resume preview will appear here.
+                </div>
+            </section>
+
+        </section>
+    </main>
+
+    <script src="resume-creator.js"></script>
+</body>
+</html>
