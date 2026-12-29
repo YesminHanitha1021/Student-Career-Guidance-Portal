@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interview Readness Checker</title>
+</head>
+<body>
+
+    <h1>Interview Readness Checker</h1>
+
+    <p>Check your interview preparation level.</p>
+
+    <form id="interviewForm">
+
+        <label>Enter Your Name:</label>
+        <input type="text" id="studentName" required>
+
+        <br><br>
+
+        <label>Select Your Department:</label>
+        <select id="department" required>
+            <option value="">Select Department</option>
+            <option>B.Sc Mathematics</option>
+            <option>B.Com</option>
+            <option>B.Sc Computer Science</option>
+            <option>BCA</option>
+            <option>Other</option>
+        </select>
+
+        <br><br>
+
+        <label>Are you confident in communication?</label>
+        <select id="communication">
+            <option value="0">Select</option>
+            <option value="10">Yes</option>
+            <option value="5">Somewhat</option>
+            <option value="0">No</option>
+        </select>
+
+        <br><br>
+
+        <label>Can you explain your technical skills?</label>
+        <select id="technical">
+            <option value="0">Select</option>
+            <option value="10">Yes</option>
+            <option value="5">Somewhat</option>
+            <option value="0">No</option>
+        </select>
+
+        <br><br>
+
+        <label>Can you solve basic aptitude questions?</label>
+        <select id="aptitude">
+            <option value="0">Select</option>
+            <option value="10">Yes</option>
+            <option value="5">Somewhat</option>
+            <option value="0">No</option>
+        </select>
+
+        <br><br>
+
+        <label>Have you prepared for common interview questions?</label>
+        <select id="preparation">
+            <option value="0">Select</option>
+            <option value="10">Yes</option>
+            <option value="5">Somewhat</option>
+            <option value="0">No</option>
+        </select>
+        
+        <br><br>
+<label>How confident are you in attending an interview?</label>
+<select id="confidence" required>
+    <option value="">Select Your Answer</option>
+    <option value="10">Very Confident</option>
+    <option value="5">Moderately Confident</option>
+    <option value="0">Not Confident</option>
+</select>
+        <br><br>
+<label>Have you prepared your resume?</label>
+<select id="resume" required>
+    <option value="">Select</option>
+    <option value="10">Yes</option>
+    <option value="5">Somewhat</option>
+    <option value="0">No</option>
+</select>
+
+<br><br>
+
+<label>Do you know about the company?</label>
+<select id="company" required>
+    <option value="">Select</option>
+    <option value="10">Yes</option>
+    <option value="5">Somewhat</option>
+    <option value="0">No</option>
+</select>
+
+<br><br>
+
+<label>Can you explain your final year project?</label>
+<select id="project" required>
+    <option value="">Select</option>
+    <option value="10">Yes</option>
+    <option value="5">Somewhat</option>
+    <option value="0">No</option>
+</select>
+
+<br><br>
+
+<label>Are you good at teamwork?</label>
+<select id="teamwork" required>
+    <option value="">Select</option>
+    <option value="10">Yes</option>
+    <option value="5">Somewhat</option>
+    <option value="0">No</option>
+</select>
+
+<br><br>
+        <button type="submit">Check Readiness</button>
+
+    </form>
+
+    <h2 id="result"></h2>
+<script>
+document.getElementById("interviewForm").addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    let name = document.getElementById("studentName").value;
+
+    let communication = Number(document.getElementById("communication").value);
+    let technical = Number(document.getElementById("technical").value);
+    let aptitude = Number(document.getElementById("aptitude").value);
+    let preparation = Number(document.getElementById("preparation").value);
+
+    let confidence = Number(document.getElementById("confidence").value);
+    let score = communication + technical + aptitude + preparation + confidence;
+    let percentage = (score / 50) * 100;
+
+    let result = "";
+
+    if (percentage >= 75) {
+        result = "Interview Ready! Keep improving.";
+    }
+    else if (percentage >= 50) {
+        result = "Almost Ready! More practice needed.";
+    }
+    else {
+        result = "Needs Improvement. Start preparing!";
+    }
+
+    document.getElementById("result").innerHTML =
+        "Hello " + name +
+        "<br>Your Readiness Score: " + percentage + "%" +
+        "<br>" + result;
+
+});
+</script>
+</body>
+</html>
