@@ -1,160 +1,995 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Interview Readness Checker</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interview Readiness Checker | Student Career Guidance Portal</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: #eef2ff;
+      --success: #16a34a;
+      --success-soft: #f0fdf4;
+      --warning: #d97706;
+      --warning-soft: #fffbeb;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --radius: 14px;
+      --shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    .topbar {
+      background: linear-gradient(135deg, #312e81, #4f46e5 55%, #6366f1);
+      color: #fff;
+      padding: 20px 16px 56px;
+    }
+
+    .topbar-inner {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .nav-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .back-link {
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      transition: background 0.2s ease;
+    }
+
+    .back-link:hover {
+      background: rgba(255, 255, 255, 0.26);
+    }
+
+    .brand-tag {
+      font-size: 0.85rem;
+      opacity: 0.9;
+      font-weight: 500;
+    }
+
+    .topbar h1 {
+      font-size: clamp(1.6rem, 3.2vw, 2.2rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .topbar p {
+      font-size: 0.98rem;
+      opacity: 0.92;
+      max-width: 650px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: -34px auto 48px;
+      padding: 0 16px;
+    }
+
+    .progress-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      margin-bottom: 20px;
+      position: sticky;
+      top: 10px;
+      z-index: 20;
+    }
+
+    .progress-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #4f46e5, #06b6d4);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .last-saved {
+      margin-top: 8px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      display: none;
+    }
+
+    .alert-error {
+      display: none;
+      background: var(--danger-soft);
+      color: #991b1b;
+      border: 1px solid #fecaca;
+      padding: 12px 16px;
+      border-radius: 10px;
+      margin-bottom: 18px;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .question-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      border: 1.5px solid var(--border);
+      margin-bottom: 16px;
+      transition: border-color 0.2s ease;
+    }
+
+    .question-card.answered {
+      border-color: #c7d2fe;
+    }
+
+    .question-card.unanswered {
+      border-color: var(--danger);
+      background: #fffafa;
+    }
+
+    .q-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .q-num {
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+    }
+
+    .q-cat {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .q-title {
+      font-size: 1.06rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      color: var(--text);
+    }
+
+    .options {
+      display: grid;
+      gap: 9px;
+    }
+
+    .option-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 11px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: border-color 0.18s ease, background 0.18s ease;
+      font-size: 0.94rem;
+    }
+
+    .option-label:hover {
+      border-color: #818cf8;
+      background: #f8faff;
+    }
+
+    .option-label input[type="radio"] {
+      margin-top: 3px;
+      accent-color: var(--primary);
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .option-label.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      font-weight: 600;
+    }
+
+    .actions-row {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      margin-top: 24px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 13px 26px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(79, 70, 229, 0.28);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      background: #cbd5e1;
+    }
+
+    .result-section {
+      display: none;
+    }
+
+    .result-hero {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .score-ring {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: conic-gradient(var(--primary) 0%, #e2e8f0 0%);
+      flex-shrink: 0;
+      margin: 0 auto;
+    }
+
+    .score-ring-inner {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .score-value {
+      font-size: 2rem;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .score-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    .result-summary {
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .status-badge {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .result-summary h2 {
+      font-size: 1.45rem;
+      margin-bottom: 6px;
+    }
+
+    .result-summary p {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .panel {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+
+    .panel h3 {
+      font-size: 1.12rem;
+      margin-bottom: 14px;
+    }
+
+    .breakdown-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .bd-row {
+      display: grid;
+      grid-template-columns: 200px 1fr 48px;
+      gap: 12px;
+      align-items: center;
+      font-size: 0.9rem;
+    }
+
+    .bd-label {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .bd-track {
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bd-bar {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.5s ease;
+    }
+
+    .bd-score {
+      font-weight: 700;
+      text-align: right;
+      font-size: 0.86rem;
+    }
+
+    .tip-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .tip-item {
+      padding: 13px 15px;
+      border-radius: 10px;
+      border-left: 4px solid var(--warning);
+      background: var(--warning-soft);
+      font-size: 0.93rem;
+    }
+
+    .tip-item.high {
+      border-left-color: var(--danger);
+      background: var(--danger-soft);
+    }
+
+    .tip-item.good {
+      border-left-color: var(--success);
+      background: var(--success-soft);
+    }
+
+    .tip-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      margin-bottom: 4px;
+      flex-wrap: wrap;
+    }
+
+    .priority-pill {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      background: rgba(0, 0, 0, 0.08);
+    }
+
+    .strength-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      background: var(--success-soft);
+      color: #166534;
+      border: 1px solid #bbf7d0;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.84rem;
+      padding: 12px 16px 32px;
+    }
+
+    @media (max-width: 640px) {
+      .bd-row {
+        grid-template-columns: 1fr 44px;
+      }
+      .bd-track {
+        grid-column: 1 / -1;
+        order: 3;
+      }
+      .question-card {
+        padding: 18px;
+      }
+    }
+
+    @media print {
+      .topbar {
+        background: #fff !important;
+        color: #000 !important;
+        padding-bottom: 12px;
+      }
+      .back-link,
+      .actions-row,
+      .progress-card {
+        display: none !important;
+      }
+      body {
+        background: #fff;
+      }
+      .container {
+        margin-top: 0;
+      }
+      .panel,
+      .result-hero {
+        box-shadow: none;
+        border: 1px solid #ccc;
+      }
+    }
+  </style>
 </head>
 <body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="nav-row">
+        <a class="back-link" href="index.html">&larr; Back to Home</a>
+        <span class="brand-tag">Student Career Guidance Portal</span>
+      </div>
+      <h1>Interview Readiness Checker</h1>
+      <p>Answer these 10 quick, honest questions to measure how prepared you are for placement &amp; job interviews and get a personalized action plan.</p>
+    </div>
+  </header>
 
-    <h1>Interview Readness Checker</h1>
+  <main class="container">
+    <section id="quizSection">
+      <div class="progress-card">
+        <div class="progress-head">
+          <span id="progressText">0 of 10 questions answered</span>
+          <span id="progressPercent">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="last-saved" id="lastSavedBanner"></div>
+      </div>
 
-    <p>Check your interview preparation level.</p>
+      <div class="alert-error" id="errorAlert" role="alert">
+        Please answer all 10 questions before checking your readiness score.
+      </div>
 
-    <form id="interviewForm">
+      <form id="readinessForm" novalidate>
+        <div id="questionsContainer"></div>
 
-        <label>Enter Your Name:</label>
-        <input type="text" id="studentName" required>
+        <div class="actions-row">
+          <button type="submit" class="btn btn-primary">Check My Readiness Score</button>
+          <button type="button" class="btn btn-secondary" id="clearBtn">Clear Answers</button>
+        </div>
+      </form>
+    </section>
 
-        <br><br>
+    <section id="resultSection" class="result-section" aria-live="polite">
+      <div class="result-hero">
+        <div class="score-ring" id="scoreRing">
+          <div class="score-ring-inner">
+            <span class="score-value" id="scoreValue">0%</span>
+            <span class="score-sub" id="scorePoints">0 / 100 pts</span>
+          </div>
+        </div>
+        <div class="result-summary">
+          <span class="status-badge" id="statusBadge">Status</span>
+          <h2 id="statusTitle">Assessment Complete</h2>
+          <p id="statusMessage"></p>
+        </div>
+      </div>
 
-        <label>Select Your Department:</label>
-        <select id="department" required>
-            <option value="">Select Department</option>
-            <option>B.Sc Mathematics</option>
-            <option>B.Com</option>
-            <option>B.Sc Computer Science</option>
-            <option>BCA</option>
-            <option>Other</option>
-        </select>
+      <div class="panel">
+        <h3>Strengths (Ready Areas)</h3>
+        <div class="strength-chips" id="strengthChips"></div>
+      </div>
 
-        <br><br>
+      <div class="panel">
+        <h3>Category Breakdown</h3>
+        <div class="breakdown-list" id="breakdownList"></div>
+      </div>
 
-        <label>Are you confident in communication?</label>
-        <select id="communication">
-            <option value="0">Select</option>
-            <option value="10">Yes</option>
-            <option value="5">Somewhat</option>
-            <option value="0">No</option>
-        </select>
+      <div class="panel">
+        <h3>Personalized Action Plan</h3>
+        <div class="tip-list" id="tipList"></div>
+      </div>
 
-        <br><br>
+      <div class="actions-row">
+        <button type="button" class="btn btn-primary" onclick="window.print()">Print / Save PDF Report</button>
+        <button type="button" class="btn btn-secondary" id="retakeBtn">Retake Assessment</button>
+        <a href="index.html" class="btn btn-secondary" style="text-decoration:none; display:inline-flex; align-items:center;">Back to Portal</a>
+      </div>
+    </section>
+  </main>
 
-        <label>Can you explain your technical skills?</label>
-        <select id="technical">
-            <option value="0">Select</option>
-            <option value="10">Yes</option>
-            <option value="5">Somewhat</option>
-            <option value="0">No</option>
-        </select>
+  <footer>
+    Student Career Guidance Portal &mdash; Interview Readiness Module
+  </footer>
 
-        <br><br>
+  <script>
+    var QUESTIONS = [
+      {
+        category: "Resume & Profile",
+        question: "Is your resume updated, ATS-friendly, and linked to your GitHub/LinkedIn/portfolio?",
+        options: [
+          { text: "Not yet - I do not have a finalized resume.", score: 0 },
+          { text: "I have a basic resume, but it has not been reviewed or tailored.", score: 3 },
+          { text: "Updated 1-page resume with projects, still polishing formatting/links.", score: 6 },
+          { text: "Tailored, proofread, ATS-friendly resume with active project & profile links.", score: 10 }
+        ],
+        tip: "Keep your resume to 1 page, use measurable bullet points (impact + tech stack), and attach working GitHub/LinkedIn links. You can also polish it in the Resume Creator section."
+      },
+      {
+        category: "Core Technical Basics",
+        question: "How confident are you in core subjects (OOPS, DBMS, OS, Computer Networks, or your domain basics)?",
+        options: [
+          { text: "I struggle to recall even basic definitions.", score: 0 },
+          { text: "I know theory superficially but hesitate on follow-up questions.", score: 3 },
+          { text: "Comfortable with most basics and common interview concepts.", score: 6 },
+          { text: "Strong clarity - I can explain concepts with real-world examples.", score: 10 }
+        ],
+        tip: "Revise top 20 questions each from OOPS, DBMS (SQL, Normalization, ACID), OS (Deadlocks, Threads), and basic Networking. Practice explaining each topic in 30 seconds."
+      },
+      {
+        category: "Problem Solving & Aptitude",
+        question: "How prepared are you for coding problems, logical puzzles, and aptitude tests?",
+        options: [
+          { text: "Have not practiced aptitude or coding questions yet.", score: 0 },
+          { text: "Solved a few easy problems occasionally.", score: 3 },
+          { text: "Practice regularly and can solve easy-to-medium questions.", score: 6 },
+          { text: "Consistent practice - comfortable solving timed tests and explaining approach.", score: 10 }
+        ],
+        tip: "Spend 45 minutes daily on arrays, strings, hashing, and basic recursion, plus 15 minutes on timed aptitude (percentages, ratios, probability). Always explain your logic out loud."
+      },
+      {
+        category: "Project Explanation",
+        question: "Can you clearly explain your final-year/major project (problem, architecture, your role, challenges)?",
+        options: [
+          { text: "Not ready - I cannot explain how the project works end to end.", score: 0 },
+          { text: "I can summarize the idea, but struggle with technical details.", score: 3 },
+          { text: "I can explain my part clearly, though demo/edge cases need prep.", score: 6 },
+          { text: "Ready to pitch in 2 minutes, walk through architecture, challenges & live demo.", score: 10 }
+        ],
+        tip: "Prepare a 2-minute project pitch: Problem -> Solution -> Tech Stack -> Your Exact Contribution -> Biggest Bug/Challenge Solved -> Future Scope. Test your demo before the interview."
+      },
+      {
+        category: "Self-Introduction",
+        question: "Do you have a confident, crisp answer for 'Tell me about yourself' (60-90 seconds)?",
+        options: [
+          { text: "No - I usually improvise and lose track.", score: 0 },
+          { text: "I have a rough idea, mostly repeating my resume line by line.", score: 3 },
+          { text: "Prepared a structured intro, just need smoother delivery.", score: 6 },
+          { text: "Crisp, natural pitch linking my background, skills, projects & role fit.", score: 10 }
+        ],
+        tip: "Use the Present -> Past -> Future formula: Current degree/skills -> Key project/internship -> Why you are excited for this role. Rehearse until it sounds natural, not memorized."
+      },
+      {
+        category: "Communication Skills",
+        question: "How comfortably can you communicate your thoughts clearly during a formal conversation?",
+        options: [
+          { text: "I get very nervous and struggle to form clear sentences.", score: 0 },
+          { text: "I manage basic answers but use lots of filler words or pause often.", score: 3 },
+          { text: "Clear most of the time; minor hesitation on unexpected questions.", score: 6 },
+          { text: "Calm, clear, concise, and confident even under pressure.", score: 10 }
+        ],
+        tip: "Record yourself answering 3 questions daily on your phone for 2 minutes. Notice filler words ('um', 'actually', 'like'), slow down slightly, and pause 2 seconds before answering."
+      },
+      {
+        category: "HR & Behavioral Prep",
+        question: "Are you ready for HR questions (strengths/weaknesses, teamwork, conflict, 'Why should we hire you?')?",
+        options: [
+          { text: "Have not thought about HR or behavioral answers.", score: 0 },
+          { text: "I know generic textbook answers only.", score: 3 },
+          { text: "Have personal examples for a few common questions.", score: 6 },
+          { text: "Prepared real stories using the STAR method (Situation, Task, Action, Result).", score: 10 }
+        ],
+        tip: "Write 4 real college/project stories using the STAR format: one teamwork win, one challenge solved, one mistake learned from, and one leadership/initiative moment."
+      },
+      {
+        category: "Mock Interviews",
+        question: "How many realistic mock interviews have you practiced recently?",
+        options: [
+          { text: "None at all.", score: 0 },
+          { text: "Just read interview Q&A articles silently.", score: 3 },
+          { text: "Completed 1-2 casual mock sessions with friends.", score: 6 },
+          { text: "Completed 3+ timed mock interviews with feedback and acted on it.", score: 10 }
+        ],
+        tip: "Schedule at least 2 realistic 20-minute mock interviews with a mentor, senior, or classmate. Treat it like the real thing and note the top 3 improvements after each round."
+      },
+      {
+        category: "Company & Role Research",
+        question: "Before applying/interviewing, do you research the company, job description, and prepare questions to ask them?",
+        options: [
+          { text: "No - I attend interviews without researching.", score: 0 },
+          { text: "I quickly glance at the company name and salary.", score: 3 },
+          { text: "I read the job description and company website summary.", score: 6 },
+          { text: "I match my skills to the JD, know their products/news & have 2-3 smart questions.", score: 10 }
+        ],
+        tip: "Read the job description line by line, check the company main product/clients, and prepare 2 smart questions (e.g., team tech stack, first 90-day expectations)."
+      },
+      {
+        category: "Confidence & Logistics",
+        question: "Are your interview etiquette and logistics ready (dress code, eye contact, posture, laptop/internet, punctuality)?",
+        options: [
+          { text: "Have not planned attire, setup, or timing yet.", score: 0 },
+          { text: "Somewhat ready, but often rush at the last minute.", score: 3 },
+          { text: "Usually punctual and presentable; minor tech/nerve issues.", score: 6 },
+          { text: "Fully set - formal attire, calm body language, tested setup & arrive 15 min early.", score: 10 }
+        ],
+        tip: "The night before, keep your formal outfit, extra resume copies/ID (or tested mic, camera, quiet space & backup hotspot for online rounds) ready. Join/arrive 15 minutes early."
+      }
+    ];
 
-        <label>Can you solve basic aptitude questions?</label>
-        <select id="aptitude">
-            <option value="0">Select</option>
-            <option value="10">Yes</option>
-            <option value="5">Somewhat</option>
-            <option value="0">No</option>
-        </select>
+    var STORAGE_KEY = "interviewReadinessResult";
 
-        <br><br>
+    var questionsContainer = document.getElementById("questionsContainer");
+    var form = document.getElementById("readinessForm");
+    var quizSection = document.getElementById("quizSection");
+    var resultSection = document.getElementById("resultSection");
+    var progressText = document.getElementById("progressText");
+    var progressPercent = document.getElementById("progressPercent");
+    var progressFill = document.getElementById("progressFill");
+    var errorAlert = document.getElementById("errorAlert");
+    var lastSavedBanner = document.getElementById("lastSavedBanner");
 
-        <label>Have you prepared for common interview questions?</label>
-        <select id="preparation">
-            <option value="0">Select</option>
-            <option value="10">Yes</option>
-            <option value="5">Somewhat</option>
-            <option value="0">No</option>
-        </select>
-        
-        <br><br>
-<label>How confident are you in attending an interview?</label>
-<select id="confidence" required>
-    <option value="">Select Your Answer</option>
-    <option value="10">Very Confident</option>
-    <option value="5">Moderately Confident</option>
-    <option value="0">Not Confident</option>
-</select>
-        <br><br>
-<label>Have you prepared your resume?</label>
-<select id="resume" required>
-    <option value="">Select</option>
-    <option value="10">Yes</option>
-    <option value="5">Somewhat</option>
-    <option value="0">No</option>
-</select>
-
-<br><br>
-
-<label>Do you know about the company?</label>
-<select id="company" required>
-    <option value="">Select</option>
-    <option value="10">Yes</option>
-    <option value="5">Somewhat</option>
-    <option value="0">No</option>
-</select>
-
-<br><br>
-
-<label>Can you explain your final year project?</label>
-<select id="project" required>
-    <option value="">Select</option>
-    <option value="10">Yes</option>
-    <option value="5">Somewhat</option>
-    <option value="0">No</option>
-</select>
-
-<br><br>
-
-<label>Are you good at teamwork?</label>
-<select id="teamwork" required>
-    <option value="">Select</option>
-    <option value="10">Yes</option>
-    <option value="5">Somewhat</option>
-    <option value="0">No</option>
-</select>
-
-<br><br>
-        <button type="submit">Check Readiness</button>
-
-    </form>
-
-    <h2 id="result"></h2>
-<script>
-document.getElementById("interviewForm").addEventListener("submit", function(event) {
-
-    event.preventDefault();
-
-    let name = document.getElementById("studentName").value;
-
-    let communication = Number(document.getElementById("communication").value);
-    let technical = Number(document.getElementById("technical").value);
-    let aptitude = Number(document.getElementById("aptitude").value);
-    let preparation = Number(document.getElementById("preparation").value);
-
-    let confidence = Number(document.getElementById("confidence").value);
-    let score = communication + technical + aptitude + preparation + confidence;
-    let percentage = (score / 50) * 100;
-
-    let result = "";
-
-    if (percentage >= 75) {
-        result = "Interview Ready! Keep improving.";
+    function renderQuestions() {
+      var html = "";
+      for (var qIdx = 0; qIdx < QUESTIONS.length; qIdx++) {
+        var item = QUESTIONS[qIdx];
+        var optionsHtml = "";
+        for (var oIdx = 0; oIdx < item.options.length; oIdx++) {
+          var opt = item.options[oIdx];
+          optionsHtml += '<label class="option-label" data-q="' + qIdx + '">' +
+            '<input type="radio" name="q' + qIdx + '" value="' + opt.score + '" data-index="' + oIdx + '" />' +
+            '<span>' + opt.text + '</span>' +
+            '</label>';
+        }
+        html += '<article class="question-card" id="card-q' + qIdx + '">' +
+          '<div class="q-meta">' +
+          '<span class="q-num">Q' + (qIdx + 1) + ' / ' + QUESTIONS.length + '</span>' +
+          '<span class="q-cat">' + item.category + '</span>' +
+          '</div>' +
+          '<h2 class="q-title">' + item.question + '</h2>' +
+          '<div class="options">' + optionsHtml + '</div>' +
+          '</article>';
+      }
+      questionsContainer.innerHTML = html;
     }
-    else if (percentage >= 50) {
-        result = "Almost Ready! More practice needed.";
-    }
-    else {
-        result = "Needs Improvement. Start preparing!";
+
+    function updateProgress() {
+      var answered = 0;
+      for (var i = 0; i < QUESTIONS.length; i++) {
+        var checked = document.querySelector('input[name="q' + i + '"]:checked');
+        var card = document.getElementById("card-q" + i);
+        if (checked) {
+          answered++;
+          card.classList.add("answered");
+          card.classList.remove("unanswered");
+        } else {
+          card.classList.remove("answered");
+        }
+      }
+
+      var pct = Math.round((answered / QUESTIONS.length) * 100);
+      progressText.textContent = answered + " of " + QUESTIONS.length + " questions answered";
+      progressPercent.textContent = pct + "%";
+      progressFill.style.width = pct + "%";
+
+      if (answered === QUESTIONS.length) {
+        errorAlert.style.display = "none";
+      }
     }
 
-    document.getElementById("result").innerHTML =
-        "Hello " + name +
-        "<br>Your Readiness Score: " + percentage + "%" +
-        "<br>" + result;
+    questionsContainer.addEventListener("change", function (e) {
+      if (e.target.type === "radio") {
+        var qName = e.target.name;
+        var inputs = document.querySelectorAll('input[name="' + qName + '"]');
+        for (var i = 0; i < inputs.length; i++) {
+          inputs[i].closest(".option-label").classList.toggle("selected", inputs[i].checked);
+        }
+        updateProgress();
+      }
+    });
 
-});
-</script>
+    function getStatusInfo(total) {
+      if (total >= 85) {
+        return {
+          badge: "Interview Ready",
+          title: "You are ready to face interviews!",
+          message: "Great preparation across almost every area. Keep revising your core notes, stay calm, and attend interviews with confidence.",
+          color: "#16a34a",
+          bg: "#dcfce7"
+        };
+      }
+      if (total >= 65) {
+        return {
+          badge: "Almost Ready",
+          title: "Solid base - polish a few weak spots",
+          message: "You have good momentum. Focus on the improvement areas below and take 1-2 timed mock interviews this week.",
+          color: "#2563eb",
+          bg: "#dbeafe"
+        };
+      }
+      if (total >= 40) {
+        return {
+          badge: "Needs Practice",
+          title: "Halfway there - build a focused plan",
+          message: "Do not worry! Prioritize the high-priority tips below over the next 2-3 weeks and retake this check to track your jump.",
+          color: "#d97706",
+          bg: "#fef3c7"
+        };
+      }
+      return {
+        badge: "Getting Started",
+        title: "Start with the fundamentals step by step",
+        message: "Every placement topper starts here. Pick 2 high-priority items first (Resume + Self-Intro / Core Basics) and practice daily.",
+        color: "#dc2626",
+        bg: "#fee2e2"
+      };
+    }
+
+    function showResults(scores) {
+      var total = 0;
+      for (var t = 0; t < scores.length; t++) {
+        total += scores[t];
+      }
+      var status = getStatusInfo(total);
+
+      var scoreRing = document.getElementById("scoreRing");
+      scoreRing.style.background = "conic-gradient(" + status.color + " " + total + "%, #e2e8f0 " + total + "%)";
+      document.getElementById("scoreValue").textContent = total + "%";
+      document.getElementById("scoreValue").style.color = status.color;
+      document.getElementById("scorePoints").textContent = total + " / 100 pts";
+
+      var badge = document.getElementById("statusBadge");
+      badge.textContent = status.badge;
+      badge.style.color = status.color;
+      badge.style.background = status.bg;
+      document.getElementById("statusTitle").textContent = status.title;
+      document.getElementById("statusMessage").textContent = status.message;
+
+      var strengthsHtml = "";
+      var strengthCount = 0;
+      for (var s = 0; s < QUESTIONS.length; s++) {
+        if (scores[s] === 10) {
+          strengthCount++;
+          strengthsHtml += '<span class="chip">&#10003; ' + QUESTIONS[s].category + '</span>';
+        }
+      }
+      var strengthChips = document.getElementById("strengthChips");
+      if (strengthCount > 0) {
+        strengthChips.innerHTML = strengthsHtml;
+      } else {
+        strengthChips.innerHTML = '<span style="color:var(--muted); font-size:0.92rem;">No 10/10 areas yet - focus on upgrading your 6/10 areas into strengths first!</span>';
+      }
+
+      var breakdownHtml = "";
+      for (var b = 0; b < QUESTIONS.length; b++) {
+        var pct = scores[b] * 10;
+        var barColor = pct >= 80 ? "#16a34a" : pct >= 50 ? "#d97706" : "#dc2626";
+        breakdownHtml += '<div class="bd-row">' +
+          '<span class="bd-label">' + QUESTIONS[b].category + '</span>' +
+          '<div class="bd-track">' +
+          '<div class="bd-bar" style="width:' + pct + '%; background:' + barColor + ';"></div>' +
+          '</div>' +
+          '<span class="bd-score" style="color:' + barColor + ';">' + scores[b] + '/10</span>' +
+          '</div>';
+      }
+      document.getElementById("breakdownList").innerHTML = breakdownHtml;
+
+      var weakAreas = [];
+      for (var w = 0; w < QUESTIONS.length; w++) {
+        if (scores[w] < 10) {
+          weakAreas.push({
+            category: QUESTIONS[w].category,
+            tip: QUESTIONS[w].tip,
+            score: scores[w]
+          });
+        }
+      }
+      weakAreas.sort(function (a, b) {
+        return a.score - b.score;
+      });
+
+      var tipList = document.getElementById("tipList");
+      if (weakAreas.length === 0) {
+        tipList.innerHTML = '<div class="tip-item good">' +
+          '<div class="tip-head"><span>Excellent Work!</span><span class="priority-pill">Top Score</span></div>' +
+          '<div>You scored full marks in every area. Stay consistent with revision and walk into your interview with confidence!</div>' +
+          '</div>';
+      } else {
+        var tipsHtml = "";
+        for (var k = 0; k < weakAreas.length; k++) {
+          var area = weakAreas[k];
+          var isHigh = area.score <= 3;
+          tipsHtml += '<div class="tip-item ' + (isHigh ? "high" : "") + '">' +
+            '<div class="tip-head">' +
+            '<span>' + area.category + ' (' + area.score + '/10)</span>' +
+            '<span class="priority-pill">' + (isHigh ? "High Priority" : "Polish") + '</span>' +
+            '</div>' +
+            '<div>' + area.tip + '</div>' +
+            '</div>';
+        }
+        tipList.innerHTML = tipsHtml;
+      }
+
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          score: total,
+          status: status.badge,
+          scores: scores,
+          checkedAt: new Date().toISOString()
+        }));
+      } catch (err) {
+        // Ignore storage restrictions
+      }
+
+      quizSection.style.display = "none";
+      resultSection.style.display = "block";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var scores = [];
+      var firstMissing = null;
+
+      for (var i = 0; i < QUESTIONS.length; i++) {
+        var checked = document.querySelector('input[name="q' + i + '"]:checked');
+        var card = document.getElementById("card-q" + i);
+        if (!checked) {
+          card.classList.add("unanswered");
+          if (!firstMissing) firstMissing = card;
+        } else {
+          card.classList.remove("unanswered");
+          scores.push(Number(checked.value));
+        }
+      }
+
+      if (firstMissing) {
+        errorAlert.style.display = "block";
+        firstMissing.scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
+
+      showResults(scores);
+    });
+
+    function resetQuiz() {
+      form.reset();
+      var selected = document.querySelectorAll(".option-label.selected");
+      for (var i = 0; i < selected.length; i++) {
+        selected[i].classList.remove("selected");
+      }
+      var cards = document.querySelectorAll(".question-card");
+      for (var j = 0; j < cards.length; j++) {
+        cards[j].classList.remove("answered", "unanswered");
+      }
+      errorAlert.style.display = "none";
+      updateProgress();
+      loadLastSavedBanner();
+    }
+
+    document.getElementById("clearBtn").addEventListener("click", resetQuiz);
+    document.getElementById("retakeBtn").addEventListener("click", function () {
+      resetQuiz();
+      resultSection.style.display = "none";
+      quizSection.style.display = "block";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    function loadLastSavedBanner() {
+      try {
+        var raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        var saved = JSON.parse(raw);
+        if (typeof saved.score === "number" && saved.checkedAt) {
+          var dt = new Date(saved.checkedAt).toLocaleString();
+          lastSavedBanner.textContent = "Last score: " + saved.score + "% (" + saved.status + ") - " + dt;
+          lastSavedBanner.style.display = "block";
+        }
+      } catch (err) {
+        // Ignore storage errors
+      }
+    }
+
+    renderQuestions();
+    updateProgress();
+    loadLastSavedBanner();
+  </script>
 </body>
 </html>
